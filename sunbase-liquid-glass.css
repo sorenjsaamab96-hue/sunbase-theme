@@ -1,0 +1,431 @@
+/* ==========================================================================
+   SUNBASE LIQUID GLASS — "Frost" base theme  (v0.4, contact record first)
+   Generic / unbranded. Matches mockup A.
+   Paste the .min.css version into:
+     Admin Settings > User Interface > CSS > Main CSS Override
+   Recolour for a company: change the 3 brand tokens in section 1 only.
+   Selectors confirmed against the live contact record (customer_edit.jsp).
+   ========================================================================== */
+
+
+/* 1. TOKENS ----------------------------------------------------------------
+   html:root[data-theme] out-ranks Sunbase's :root[data-theme="…"] blocks,
+   so these win wherever Sunbase injects the override.                   */
+html:root,
+html:root[data-theme] {
+  /* brand — the only values you normally change */
+  --lg-brand: #1e5f8c;                 /* primary actions, active states */
+  --lg-accent: #f0a43a;                /* solar accent, used sparingly */
+  --lg-danger: #b8372f;                /* cancel / destructive text */
+
+  /* derived from brand (no need to edit) */
+  --lg-mix: #ffffff;                                                       /* what tints mix into */
+  --lg-brand-strong: color-mix(in srgb, var(--lg-brand) 82%, #000);        /* hover / pressed */
+  --lg-brand-text: var(--lg-brand);                                        /* brand-coloured text */
+  --lg-brand-tint: color-mix(in srgb, var(--lg-brand) 12%, var(--lg-mix)); /* soft fills */
+  --lg-brand-line: color-mix(in srgb, var(--lg-brand) 32%, transparent);   /* tinted borders */
+  --lg-ring: color-mix(in srgb, var(--lg-brand) 22%, transparent);         /* focus ring */
+  --lg-brand-glow: color-mix(in srgb, var(--lg-brand) 30%, transparent);   /* button shadow */
+
+  /* text */
+  --lg-ink: #16212c;                   /* body text, section titles */
+  --lg-ink-2: #4b5866;                 /* labels, secondary */
+  --lg-ink-3: #6b7785;                 /* hints, placeholders */
+
+  /* canvas behind the glass: near-neutral, two faint glows (no ombré) */
+  --lg-canvas: #eef1f4;
+  --lg-glow-1: color-mix(in srgb, var(--lg-brand) 15%, transparent);
+  --lg-glow-2: color-mix(in srgb, var(--lg-accent) 14%, transparent);
+
+  /* glass */
+  --lg-glass: rgba(255, 255, 255, .64);        /* panels */
+  --lg-glass-strong: rgba(255, 255, 255, .86); /* dialogs, focused fields */
+  --lg-chrome: rgba(255, 255, 255, .55);       /* sidebar + top bar */
+  --lg-edge: rgba(255, 255, 255, .9);          /* bright rim */
+  --lg-line: rgba(22, 33, 44, .10);            /* hairlines, field borders */
+  --lg-field: rgba(255, 255, 255, .8);         /* input fill */
+  --lg-glass-btn: rgba(255, 255, 255, .7);     /* secondary buttons */
+  --lg-hover: rgba(255, 255, 255, .55);        /* menu / tab / icon hover */
+  --lg-blur: 18px;
+  --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, .95);
+  --lg-shadow: 0 1px 2px rgba(22, 33, 44, .04), 0 10px 28px rgba(22, 33, 44, .07);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, 0) 60%);
+  --lg-gloss: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%);
+  --lg-danger-line: rgba(184, 55, 47, .28);
+  --lg-valid-bg: rgba(225, 244, 235, .92);
+  --lg-valid-line: rgba(31, 157, 107, .5);
+
+  /* shape + size */
+  --lg-radius: 16px;
+  --lg-radius-sm: 10px;
+  --lg-field-h: 38px;                  /* inputs + square icon buttons */
+
+  /* map Sunbase's own variables onto ours (recolours their newer components) */
+  --primary-color: var(--lg-brand);
+  --primary-hover-color: var(--lg-brand-strong);
+  --primary-light-color: var(--lg-brand-tint);
+  --primary-100-color: var(--lg-brand-tint);
+  --primary-select-color: var(--lg-brand-line);
+  --new-primary-bg: var(--lg-brand);
+  --new-primary-hover-bg: var(--lg-brand-strong);
+  --new-primary-ghost-text: var(--lg-brand-text);
+  --new-primary-ghost-hover-bg: var(--lg-brand-tint);
+  --new-secondary-text: var(--lg-brand-text);
+  --new-secondary-border: var(--lg-brand-line);
+  --new-secondary-hover-bg: var(--lg-brand-tint);
+  --calendar-today-bg: var(--lg-brand-tint);
+}
+
+/* dark mode (Sunbase's moon toggle) — same design, darker glass */
+html:root[data-theme="dark"] {
+  --lg-mix: #10161d;
+  --lg-brand-text: color-mix(in srgb, var(--lg-brand) 55%, #fff);
+  --lg-brand-tint: color-mix(in srgb, var(--lg-brand) 28%, transparent);
+  --lg-brand-line: color-mix(in srgb, var(--lg-brand) 55%, transparent);
+  --lg-danger: #ff8f85;
+  --lg-danger-line: rgba(255, 143, 133, .35);
+  --lg-ink: #e7ecf1;
+  --lg-ink-2: #b3bec9;
+  --lg-ink-3: #8f9aa6;
+  --lg-canvas: #0d1217;
+  --lg-glow-1: color-mix(in srgb, var(--lg-brand) 30%, transparent);
+  --lg-glow-2: color-mix(in srgb, var(--lg-accent) 12%, transparent);
+  --lg-glass: rgba(28, 36, 46, .56);
+  --lg-glass-strong: rgba(28, 36, 46, .88);
+  --lg-chrome: rgba(18, 24, 31, .6);
+  --lg-edge: rgba(255, 255, 255, .09);
+  --lg-line: rgba(255, 255, 255, .10);
+  --lg-field: rgba(255, 255, 255, .05);
+  --lg-glass-btn: rgba(255, 255, 255, .06);
+  --lg-hover: rgba(255, 255, 255, .06);
+  --lg-highlight: inset 0 1px 0 rgba(255, 255, 255, .07);
+  --lg-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 60%);
+  --lg-valid-bg: rgba(31, 157, 107, .16);
+}
+
+
+/* 2. GLOBAL NICETIES ------------------------------------------------------ */
+body {
+  -webkit-font-smoothing: antialiased;   /* crisper Plus Jakarta Sans */
+}
+::selection {
+  background: var(--lg-ring);
+}
+
+
+/* 3. CANVAS — the soft backdrop the glass sits on --------------------------
+   Painted once on <body>; Sunbase's opaque app wrappers are cleared.     */
+body {
+  background-color: var(--lg-canvas) !important;
+  background-image:
+    radial-gradient(55% 45% at 8% 0%, var(--lg-glow-1), transparent 70%),
+    radial-gradient(45% 40% at 100% 100%, var(--lg-glow-2), transparent 70%) !important;
+  background-attachment: fixed !important;
+}
+#sideBox,
+.wrapper,
+.content-wrapper {
+  background: transparent !important;
+}
+/* record screen only: clear its white page wrappers too */
+#container:has(#edit-main),
+#edit-main,
+#edit-area,
+div#tabs {
+  background: transparent !important;
+}
+
+
+/* 4. SHELL — sidebar + top bar as light glass ------------------------------
+   Translucent only (no backdrop-filter): blur on the sidebar would
+   re-anchor its fixed Help/Config bar.                                   */
+aside.main-sidebar {
+  background: var(--lg-chrome) !important;
+  border-right: 1px solid var(--lg-line) !important;
+}
+.main-header .navbar,
+.main-header .logo {
+  background: var(--lg-chrome) !important;
+  border-color: var(--lg-line) !important;
+}
+.main-header {
+  box-shadow: 0 1px 0 var(--lg-line) !important;
+}
+/* sidebar's fixed bottom bar (Help / Config) — it is fixed itself, so blur is safe */
+.sidebar-custom {
+  background: var(--lg-glass-strong) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur));
+  backdrop-filter: blur(var(--lg-blur));
+  border-top: 1px solid var(--lg-line) !important;
+}
+/* menu lists paint their own white: clear so the sidebar glass shows */
+.main-sidebar .sidebar,
+.sidebar-menu,
+.sidebar-menu .treeview-menu {
+  background: transparent !important;
+}
+/* menu items: rounded hover */
+.sidebar-menu li > a {
+  border-radius: var(--lg-radius-sm);
+  transition: background-color .15s ease;
+}
+.sidebar-menu li > a:hover {
+  background: var(--lg-hover) !important;
+}
+div#sideMenuSearch {
+  background: var(--lg-field) !important;
+  border: 1px solid var(--lg-line) !important;
+}
+
+
+/* 5. GLASS PANELS ---------------------------------------------------------
+   Blur only on these leaf panels. #edit-main holds the fixed floating
+   buttons, so it and its ancestors must never get backdrop-filter.      */
+#editHeaderBox,
+#edit-main #user-details-container,
+#edit-area > .panel-group {
+  background: var(--lg-sheen), var(--lg-glass) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(170%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(170%);
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius) !important;
+  box-shadow: var(--lg-highlight), var(--lg-shadow) !important;
+}
+/* Sunbase makes this box display:inline, which paints its background over the
+   name row above. Block fixes that; z-index keeps its dropdowns (Action,
+   Watchers) above the glass form card. */
+#editHeaderBox {
+  display: block !important;
+  position: relative;
+  z-index: 30;
+  box-sizing: border-box;
+  margin-top: 12px !important;
+  padding: 8px 12px 8px 8px !important;
+}
+#edit-main #user-details-container {
+  padding: 10px !important;
+}
+/* inside the form card: clear Sunbase's inner white boxes and borders */
+#edit-area > .panel-group > .panel,
+#edit-area > .panel-group .panel-body,
+#edit-area > .panel-group .contact-div {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* 6. HEADER BAR CONTENTS -------------------------------------------------- */
+/* print / share / recordings / preview: round ghost icons */
+#editHeaderBox .user-btn {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  color: var(--lg-ink-2) !important;
+  transition: background-color .15s ease;
+}
+#editHeaderBox .user-btn:hover {
+  background: var(--lg-hover) !important;
+}
+/* Save / Save/Stay / Cancel: pills — Save solid brand, the others glass */
+#commandButtons #saveButton,
+#commandButtons #submitStay,
+#commandButtons #cancel {
+  height: 38px !important;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+#commandButtons #saveButton:hover,
+#commandButtons #submitStay:hover,
+#commandButtons #cancel:hover {
+  transform: translateY(-1px);
+}
+#commandButtons #saveButton {
+  background: var(--lg-gloss), var(--lg-brand) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 16px var(--lg-brand-glow) !important;
+}
+#commandButtons #submitStay {
+  background: var(--lg-glass-btn) !important;
+  color: var(--lg-brand-text) !important;
+  border: 1px solid var(--lg-brand-line) !important;
+  box-shadow: var(--lg-highlight) !important;
+}
+#commandButtons #cancel {
+  background: var(--lg-glass-btn) !important;
+  color: var(--lg-danger) !important;
+  border: 1px solid var(--lg-danger-line) !important;
+  box-shadow: var(--lg-highlight) !important;
+}
+
+
+/* 7. RECORD TABS (Contact Details, Other Details, …) — tinted pills ------- */
+#user-details-container .rtab-header {
+  display: block !important;
+  height: auto !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 0 3px !important;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-radius: var(--lg-radius-sm);
+  color: var(--lg-ink-2) !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+#user-details-container .rtab-header:hover {
+  background: var(--lg-hover);
+  color: var(--lg-ink) !important;
+}
+#user-details-container .rtab-header.rtab-header-selected {
+  background: var(--lg-brand-tint);
+  color: var(--lg-brand-text) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1px var(--lg-brand-line);
+}
+
+
+/* 8. FORM FIELDS ----------------------------------------------------------
+   No !important on background, so Sunbase's inline states still show. */
+/* every text-like input + select in a form block, classed or not (custom fields are bare inputs) */
+#edit-main .inp-block-2 :is(input:is(:not([type]), [type="text"], [type="number"], [type="email"], [type="tel"], [type="date"], [type="time"], [type="url"]), select:not([multiple]), textarea) {
+  background-color: var(--lg-field);
+  border: 1px solid var(--lg-line) !important;
+  border-radius: var(--lg-radius-sm) !important;
+  box-shadow: inset 0 1px 2px rgba(22, 33, 44, .04) !important;
+  color: var(--lg-ink) !important;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+/* fixed height for single-line fields only (not textareas) */
+#edit-main .inp-block-2 :is(input:is(:not([type]), [type="text"], [type="number"], [type="email"], [type="tel"], [type="date"], [type="time"], [type="url"]), select:not([multiple])) {
+  height: var(--lg-field-h) !important;
+  padding-left: 12px !important;
+}
+#edit-main .inp-block-2 :is(input, select):hover {
+  border-color: var(--lg-brand-line) !important;
+}
+#edit-main .inp-block-2 input:focus,
+#edit-main .inp-block-2 select:focus,
+#edit-main .inp-block-2 textarea:focus {
+  background-color: var(--lg-glass-strong);
+  border-color: var(--lg-brand) !important;
+  box-shadow: 0 0 0 3px var(--lg-ring) !important;
+  outline: none;
+}
+#edit-main .form-control::placeholder {
+  color: var(--lg-ink-3);
+}
+/* validated address: soften Sunbase's inline lime green */
+#edit-main input[style*="lightgreen" i] {
+  background-color: var(--lg-valid-bg) !important;
+  border-color: var(--lg-valid-line) !important;
+}
+/* field labels (section titles carry an inline font-size, so they're excluded) */
+#edit-main label.form-label:not([style*="font-size"]) {
+  color: var(--lg-ink-2) !important;
+  font-weight: 500 !important;
+}
+/* section titles ("Contact Info", "Lead Info"): dark ink + small accent dot */
+#edit-main label.form-label[style*="font-size"] {
+  color: var(--lg-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em;
+  margin-top: 14px !important;
+}
+#edit-main label.form-label[style*="font-size"]::before {
+  content: "";
+  display: inline-block;               /* the label is display:block, so no flex gap */
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+  border-radius: 999px;
+  background: var(--lg-accent);
+}
+/* plain links in the record ("View timeline", "Client Portal Access") */
+#edit-area a:not(.btn) {
+  color: var(--lg-brand-text);
+}
+#edit-main input[type="checkbox"],
+#edit-main input[type="radio"] {
+  accent-color: var(--lg-brand);
+}
+
+
+/* 9. SQUARE ICON BUTTONS beside fields (edit lookup, call, map pin) ------- */
+#edit-main span.input-group-addon {
+  width: var(--lg-field-h) !important;
+  min-width: var(--lg-field-h);
+  height: var(--lg-field-h) !important;
+  padding: 0 !important;
+  justify-content: center;
+  background: var(--lg-gloss), var(--lg-brand) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: var(--lg-radius-sm) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 3px 8px var(--lg-brand-glow) !important;
+  transition: background-color .15s ease;
+}
+#edit-main span.input-group-addon:hover {
+  background: var(--lg-gloss), var(--lg-brand-strong) !important;
+}
+/* the glyph inside carries its own old-blue box: clear it */
+#edit-main span.input-group-addon .actBox {
+  color: inherit !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* the call button nests one addon inside another: flatten the inner one */
+#edit-main span.input-group-addon span.input-group-addon {
+  width: auto !important;
+  min-width: 0;
+  height: auto !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+/* "clear" (×) is secondary: glass instead of solid brand */
+#edit-main span.input-group-addon[title^="Clear"] {
+  background: var(--lg-glass-btn) !important;
+  color: var(--lg-ink-2) !important;
+  border: 1px solid var(--lg-line) !important;
+  box-shadow: var(--lg-highlight) !important;
+}
+
+
+/* 10. DIALOGS (pop-ups opened from the record) ---------------------------- */
+.ui-dialog.ui-widget-content {
+  background: var(--lg-glass-strong) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--lg-edge) !important;
+  border-radius: var(--lg-radius) !important;
+  box-shadow: var(--lg-highlight), 0 24px 60px rgba(22, 33, 44, .18) !important;
+}
+.ui-dialog .ui-dialog-titlebar {
+  background: var(--lg-gloss), var(--lg-brand) !important;
+  border-radius: calc(var(--lg-radius) - 4px) !important;
+}
+
+
+/* 11. SCROLLBARS (record screen) ------------------------------------------ */
+#edit-main ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+#edit-main ::-webkit-scrollbar-thumb {
+  background: rgba(22, 33, 44, .18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+#edit-main ::-webkit-scrollbar-track {
+  background: transparent;
+}
